@@ -172,7 +172,10 @@ final class CurlClientState extends ClientState
         // but this is a MUST in the HTTP/2 RFC; let's restrict pushes to the original host,
         // ignoring domains mentioned as alt-name in the certificate for now (same as curl).
         if (!str_starts_with($origin, $url.'/')) {
-            $this->logger?->debug(\sprintf('Rejecting pushed response from "%s": server is not authoritative for "%s"', $origin, DefaultRedactor::redactUrlForMessage($url)));
+            $this->logger?->debug('Rejecting pushed response from "{origin}": server is not authoritative for "{url}"', [
+                'origin' => $origin,
+                'url' => DefaultRedactor::redactUrlForMessage($url),
+            ]);
 
             return \CURL_PUSH_DENY;
         }

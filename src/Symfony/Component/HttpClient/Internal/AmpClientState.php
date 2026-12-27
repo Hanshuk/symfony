@@ -326,7 +326,10 @@ final class AmpClientState extends ClientState
         // amphp validates only the host of the pushed ":authority" header, not its port nor the ":scheme" one;
         // let's restrict pushes to the origin of the parent request (same as curl).
         if ($origin !== $url) {
-            $this->logger?->debug(\sprintf('Rejecting pushed response from "%s": server is not authoritative for "%s"', $origin, DefaultRedactor::redactUrlForMessage($url)));
+            $this->logger?->debug('Rejecting pushed response from "{origin}": server is not authoritative for "{url}"', [
+                'origin' => $origin,
+                'url' => DefaultRedactor::redactUrlForMessage($url),
+            ]);
 
             throw new CancelledException();
         }
